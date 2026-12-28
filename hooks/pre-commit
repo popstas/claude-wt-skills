@@ -1,0 +1,33 @@
+#!/bin/sh
+# 1. SKILL.md больше лимита не растёт (Стас 27.12): ядро скилла грузится при каждом вызове целиком.
+# 2. Репозиторий публичный: в добавленных строках нет секретов и слов из личного списка.
+# Включить один раз: git config core.hooksPath hooks
+LIMIT=22000
+WORDS="${SKILLS_PRIVATE_WORDS:-$HOME/.claude/skills/head-session-local/private-words.txt}"
+SECRETS='ghp_[A-Za-z0-9]{20}|github_pat_[A-Za-z0-9]{20}|sk-[A-Za-z0-9_-]{20}|xox[abp]-|AKIA[0-9A-Z]{16}|PRIVATE KEY-{5}|[0-9]{8,10}:AA[A-Za-z0-9_-]{30}|[Bb]earer [A-Za-z0-9._-]{20}'
+bad=0
+
+chars() { git show "$1" 2>/dev/null | LC_ALL=C.UTF-8 wc -m; }
+sizes=$(git -c core.quotepath=off diff --cached --name-only --diff-filter=d | while IFS= read -r f; do
+  case "$f" in SKILL.md|*/SKILL.md) ;; *) continue ;; esac
+  new=$(chars ":$f"); old=$(chars "HEAD:$f")
+  if [ "$new" -gt "$LIMIT" ] && [ "$new" -gt "$old" ]; then
+    echo "$f: $new символов, лимит $LIMIT (было $old). Вынеси редкое в файл рядом, в SKILL.md оставь строку, когда его читать. --no-verify не ставь."
+  fi
+done)
+[ -z "$sizes" ] || { echo "$sizes" >&2; bad=1; }
+
+# Имена файлов и добавленные строки. Само совпадение не печатается: вывод хука попадает в транскрипты.
+added=$(git -c core.quotepath=off diff --cached -U0 --no-color --no-ext-diff | grep -aE '^\+' || true)
+if printf '%s\n' "$added" | LC_ALL=C.UTF-8 grep -aqE -e "$SECRETS"; then
+  echo "похоже на секрет в добавленных строках: проверь git diff --cached" >&2; bad=1
+fi
+if [ -f "$WORDS" ]; then
+  # Слово на строку, регистр не важен; пустые строки и # - пропуск: пустой шаблон совпал бы со всем
+  list=$(grep -vE '^[[:space:]]*(#|$)' "$WORDS" || true)
+  if [ -n "$list" ]; then
+    n=$(printf '%s\n' "$added" | LC_ALL=C.UTF-8 grep -aicF -e "$list" || true)
+    [ "$n" -eq 0 ] || { echo "личные слова в добавленных строках: $n (список - $WORDS)" >&2; bad=1; }
+  fi
+fi
+exit $bad

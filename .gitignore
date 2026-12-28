@@ -1,0 +1,8 @@
+# Личное и временное: живёт только на машине владельца
+user_answers.md
+errors_draft.md
+*_draft.md
+*.local.md
+.superpowers/
+node_modules/
+.DS_Store
