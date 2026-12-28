@@ -29,7 +29,7 @@ claude-wt wait set --kind decision|review|external --ask "…" [--clear-by "…"
 claude-wt wait clear|show [<session>]          # снять / показать объявленное ожидание
 claude-wt steps set|add "<процент> <название>"… [--forecast <мин>] [--session <s>]  # шаги выполнения: полоса в пикере, строка в Answer (ccfzf #229)
 claude-wt steps forecast <мин> [--session <s>]  # прогноз на всё выполнение от начала (ccfzf #231)
-claude-wt steps done|undo N… | show | clear [--session <s>]
+claude-wt steps done|undo N… | show | clear [--session <s>]  # done печатает план-факт шага и прогноза
 claude-wt mark important                       # сохранить самый длинный текст этого хода в окне Answer пикера (Ctrl+↑/↓) и кончить ход громко, даже при своём ожидании `external` (ccfzf #202); только своя сессия Claude Code; итог писать после команды, последним текстом хода; вопросы сохраняются сами
 claude-wt session type <child> "<текст>" [--enter] [--check]  # напечатать в поле ввода ребёнка (WezTerm на nb)
 claude-wt session compact <session> [--min-idle <мин>] [--dry-run] --json  # /compact в чужую idle-сессию; зовёт таймер пикера, не агент

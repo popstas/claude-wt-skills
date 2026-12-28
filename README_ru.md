@@ -33,7 +33,7 @@
 - [windows11-manager](https://github.com/popstas/windows11-manager): окна сессий в Windows
 - [ccfzf-picker](https://github.com/popstas/ccfzf-picker): список сессий и окно ответа
 
-Не выложены `user_answers.md` (как я обычно решаю, есть [образец](skills/head-session/user_answers.example.md)) и `errors_draft.md` (черновые разборы сбоев).
+Не выложены `user_answers.md` (как я обычно решаю, есть [образец](skills/head-session/user_answers.example.md)), `errors_draft.md` (черновые разборы сбоев) и `estimate_errors.md` (прогнозы времени, которые разошлись с фактом больше чем в 2 раза).
 
 ## Разработка
 

@@ -33,7 +33,7 @@ Ideas worth a look in `head-session`:
 - [windows11-manager](https://github.com/popstas/windows11-manager): session windows on Windows
 - [ccfzf-picker](https://github.com/popstas/ccfzf-picker): the session list and the answer window
 
-Not included: `user_answers.md` (how I usually decide, [the template](skills/head-session/user_answers.example.md) is here) and `errors_draft.md` (raw notes on failures).
+Not included: `user_answers.md` (how I usually decide, [the template](skills/head-session/user_answers.example.md) is here), `errors_draft.md` (raw notes on failures) and `estimate_errors.md` (time forecasts that were off by more than 2x).
 
 ## Development
 
