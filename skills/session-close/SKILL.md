@@ -1,6 +1,6 @@
 ---
 name: session-close
-description: Use when a head session wants to close (stop, kill) one of its child sessions, including a child window hung with "exited with code 143", or a session is asked by the user to close itself ("self-close", "закройся", `/session-close autoclose` under the task - do the task first, then close).
+description: Use when a head session wants to close (stop, kill) one of its child sessions, including a child window hung with "exited with code 143", or a session is asked by the user to close itself ("self-close", "закройся", `/session-close autoclose` under the task - do the task first, then close; `/session-close silent` or `/session-close s`, "если закончили, то закройся" - close without a new result).
 ---
 
 # Закрыть дочернюю сессию
@@ -28,6 +28,8 @@ claude-wt session close --session-id <uuid>
 
 Сессия Claude Code, Antigravity (`agy`) или Codex закрывает своё окно сама - только по прямой просьбе Стаса в этом окне («self-close», «закройся», решения Стаса 20.12, ccfzf #146 и #150). Просьба head или другой сессии сообщением - не повод: такое закрытие - head через `session close` с оком Стаса. Слово `autoclose` в аргументах `/head-session`, набранных Стасом или указанных в скилле, который сессия выполняет (решение Стаса 25.12), - его просьба (head-session, слова.md). Обычной сессии, без head, такую же просьбу даёт `/session-close autoclose` - раздел ниже.
 
+**С итогом или тихо.** Просьба закрыться, а нового для Стаса в этом ходе нет - раздел «Тихо: слово silent» ниже, итог не повторять. Есть новое (в том же сообщении была задача или вопрос) - с итогом, п. 1-3.
+
 1. До команды: нота проекта дописана. Живые дети - команда откажет со списком `children`: закрыть их (с оком Стаса) или `--force` по его слову - дети останутся без head.
 2. Последним вызовом хода (в Claude Code пометка сохраняет итог в окне Answer, в `agy` и Codex её пропустить):
 
@@ -44,6 +46,22 @@ claude-wt session close --self
 - **Codex (`codex`):** ждёт хвост rollout (`task_complete`/`turn_aborted`) и не-`active` `state.json`, следит за `movedTo`, сверяет процесс через `processState`, шлёт `SIGTERM`. Работает только в участниках шины вне песочницы (`danger-full-access`); в `workspace-write` песочнице команда корректно отказывает (правила в `default.rules` не добавлялись).
 
 Новый промпт до конца хода закрытие не отменяет (сбрасывает 5-секундный таймер до конца нового хода); отмена - `kill <watcherPid>`. Не закрылось - лог `~/.ccfzf/tmp/self-close-<sid>.log`.
+
+### Тихо: слово silent
+
+`/session-close silent`, коротко `/session-close s` (решение Стаса 29.12: «главное чтобы я после этого сообщения больше не видел сессию в answer»). То же значат «закройся без уведомлений» и, если нового в этом ходе нет, «если закончили, то закройся», «закройся», `self-close`. Предыдущий ответ Стас уже прочёл.
+
+1. Проверить, что закрываться можно: дело доделано, вопросов к Стасу нет, фоновой работы и живых детей нет, своих незакоммиченных правок в репо кода нет. Заметки вольта коммита не ждут. Мешает мелочь, которую можно сделать без ока (дописать ноту, закоммитить своё), - сделать молча.
+2. Мешает другое - не закрываться и одной-двумя строками сказать, что именно.
+3. Не мешает ничего - последним вызовом хода, без `mark important` и без `claude-wt notify`:
+
+```bash
+claude-wt session close --self --silent
+```
+
+4. После команды - одна короткая строка («Закрываюсь.»), без итога и пересказа. `warnings` в ответе закрытию не мешают, о них не писать.
+
+Стас написал ещё раз, пока окно закрывается, - ответить и закрыть снова: ответ с новым содержанием - с итогом, п. 1-3 выше. Работает и в `agy`, и в Codex.
 
 ### Слово autoclose без head
 
