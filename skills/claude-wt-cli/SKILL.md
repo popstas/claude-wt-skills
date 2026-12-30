@@ -181,7 +181,6 @@ minimized`, `manager does not know mode zone (old manager?)`. Сразу за
 question, idle после «waiting for your input»): у работающей сессии точки нет
 и так — зелёный кружок.
 
-## Вне Claude Code
+## Вне сессии агента
 
-Без `CLAUDE_CODE_SESSION_ID` (скрипт, cron) работают только `tree` и
-`snapshot list`; остальное — код 1: «свои» определить не из чего.
+Без `CLAUDE_CODE_SESSION_ID`, `CODEX_THREAD_ID` и `ANTIGRAVITY_CONVERSATION_ID` (скрипт, cron) работают только `tree` и `snapshot list`; остальное — код 1: «свои» определить не из чего.

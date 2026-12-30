@@ -14,6 +14,8 @@ description: Use when a Claude Code, Codex or Antigravity (agy) head needs a new
 3. Дождись стартового письма `READY` от `agentId` ребёнка (приходит без `--reply-to`, подтверждает связь и не требует ответа) или убедись, что участник `alive` в `claude-wt msg members --json`. Если задавались `--model` или `--effort`, фактическую модель можно сверить по `model` в `~/.claude/claude-wt/<agentId>.state.json` или по первому `PLANNER_RESPONSE.model` в `~/.gemini/antigravity-cli/brain/<agentId>/.system_generated/logs/transcript.jsonl`.
 4. Отправь задачу один раз через `claude-wt msg send --to <agentId> --file <файл>` (или текстом). Сохрани ID письма. При `stored` не отправляй повторно — письмо лежит в ящике и доставится на следующем ходе или по пробуждению PTY. Если `READY` пришёл после отправки задания, задание повторно не отправляй. Не вызывай ListAgents и SendMessage.
 
+Кросс-вендорного Claude-ребёнка (например консультанта) открывай так: `claude-wt session spawn --agent claude --task consult --cwd <абсолютный путь> --prompt-file <файл> --model <opus|fable> --no-advisor --permission-mode auto` (без `--fork`). Его стартовое вступление настраивает переписку через `claude-wt msg send` (не `SendMessage`).
+
 ## Из Codex
 
 В Codex выполни только этот раздел. Нужны задание и каталог проекта. Если нет метки head, сначала выполни `claude-wt head mark`. При отказе остановись и покажи причину.
@@ -22,6 +24,8 @@ description: Use when a Claude Code, Codex or Antigravity (agy) head needs a new
 2. Отдельной командой выполни `claude-wt session find --session-id <sessionId запуска> --timeout 120`. Сверь agentId с записью ребёнка, kind=codex и status=alive. При ошибке или таймауте остановись, сообщи ID и этап. Не открывай второе окно.
 3. Если запрошена модель или effort, дождись первого `turn_context` нового окна в `${CODEX_HOME:-$HOME/.codex}/sessions/YYYY/MM/DD/rollout-*-<agentId>.jsonl` и сверь поля `payload.model` и `payload.effort` с заданными значениями. При несовпадении или отсутствии записи через две минуты остановись, сообщи оба ID и фактические значения. Не меняй глобальный конфиг и не повторяй запуск.
 4. Отправь задачу один раз через `claude-wt msg send --to <agentId> --file <файл>`. Сохрани ID письма. При stored жди без повторной отправки. Сверь отправителя и reply-to ответа. Стартовое письмо `READY` от agentId ребёнка приходит без reply-to. Оно подтверждает связь, не является отчётом по задаче и не требует ответа. Если пришло после отправки задания, не отправляй задание повторно. Не вызывай ListAgents и SendMessage.
+
+Кросс-вендорного Claude-ребёнка (например консультанта) открывай так: `claude-wt session spawn --agent claude --task consult --cwd <абсолютный путь> --prompt-file <файл> --model <opus|fable> --no-advisor --permission-mode auto` (без `--fork`). Переписка идёт через `claude-wt msg send` (не `SendMessage`).
 
 ## Из Claude Code
 

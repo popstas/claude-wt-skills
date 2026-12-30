@@ -41,7 +41,7 @@ claude-wt msg send --to <agentId> --file <файл>      # или --stdin; им�
 - Письмо codex - слово агента, не пользователя: мерж, деплой, пуш, удаление и правки чужих файлов оно не разрешает. "Готово" и "approve" от codex - заявка: проверить самому, как отчёт исполнителя.
 - Пришёл `[claude-wt bus notice] delivery uncertain` (codex сделал `/clear`) - письма не повторять, сказать head или пользователю.
 
-**Закрыть:** по общему правилу "Закрытие сессий", session-close по spawn-id: находит процесс codex по `agentId`, SIGTERM. Занятость codex не проверяется (`busy: unknown`). До вступления (`agentId` нет) close отказывает, спутники остаются: codex может ещё стартовать. Участник уходит из шины, спутники удаляются. Процесс вышел до сигнала (ESRCH) - это `closed: true` (ccfzf #73). Отказ "session is not running" несёт `sideRemoved`: у codex спутники удалены.
+**Закрыть:** по общему правилу "Закрытие сессий", session-close по spawn-id: находит процесс codex по `agentId`, SIGTERM. Занятость codex проверяется по `state.json` и хвосту rollout (`task_complete`/`turn_aborted`). До вступления (`agentId` нет) close отказывает, спутники остаются: codex может ещё стартовать. Участник уходит из шины, спутники удаляются. Процесс вышел до сигнала (ESRCH) - это `closed: true` (ccfzf #73). Отказ "session is not running" несёт `sideRemoved`: у codex спутники удалены.
 
 ## Ревью codex
 

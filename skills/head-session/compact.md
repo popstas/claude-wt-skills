@@ -5,11 +5,11 @@
 ## Когда
 
 ```bash
-python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1])).get("contextTokens"))' ~/.claude/claude-wt/$CLAUDE_CODE_SESSION_ID.state.json
+python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1])).get("contextTokens"))' ~/.claude/claude-wt/"${ANTIGRAVITY_CONVERSATION_ID:-$CLAUDE_CODE_SESSION_ID}".state.json
 ```
 
 - Меньше 250000 - обычный вопрос, без промпта.
-- От 250000 - под вопросом промпт по разделу ниже. Стас выбирает первый вариант в Answer - пикер отправляет `/compact`, затем ответ и этот промпт одним сообщением. Другой вариант, комментарий, ответ из Telegram, с доски или в окне - без сжатия, выполнение идёт с полным контекстом.
+- От 250000 - под вопросом промпт по разделу ниже. В Claude Code Стас выбирает первый вариант в Answer - пикер отправляет `/compact`, затем ответ и этот промпт одним сообщением. Авто-`/compact` пикера работает только для Claude Code; в `agy`/`codex` сжатие не запускается автоматически. Другой вариант, комментарий, ответ из Telegram, с доски или в окне - без сжатия, выполнение идёт с полным контекстом.
 
 ## Промпт под оком на план
 
