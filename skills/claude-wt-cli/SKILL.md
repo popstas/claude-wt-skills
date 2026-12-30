@@ -31,7 +31,7 @@ claude-wt steps set|add "<процент> <название>"… [--forecast <м
 claude-wt steps types [--save | --reset]  # типы шагов: id, слова, цвет; тип шага - приставкой "45 code: Пикер", без неё по словам (ccfzf #245)
 claude-wt steps forecast <мин> [--session <s>]  # прогноз на всё выполнение от начала (ccfzf #231)
 claude-wt steps done|undo N… | show | clear [--session <s>]  # done печатает план-факт шага и прогноза
-claude-wt mark important                       # сохранить самый длинный текст этого хода в окне Answer пикера (Ctrl+↑/↓) и кончить ход громко, даже при своём ожидании `external` (ccfzf #202); только своя сессия Claude Code; итог писать после команды, последним текстом хода; вопросы сохраняются сами
+claude-wt mark important                       # сохранить итог этого хода в окне Answer пикера (Ctrl+↑/↓, группа Closed после self-close) и кончить ход громко, даже при своём ожидании `external` (ccfzf #202, #252); своя сессия Claude Code, `agy` или Codex; итог писать после команды, последним текстом хода; вопросы сохраняются сами
 claude-wt session type <child> "<текст>" [--enter] [--check]  # напечатать в поле ввода ребёнка (WezTerm на nb)
 claude-wt session compact <session> [--min-idle <мин>] [--dry-run] --json  # /compact в чужую idle-сессию; зовёт таймер пикера, не агент
 claude-wt why <файл>:<строка> [--json]         # откуда строка кода: коммит, PR, сессия, её задание и промпт перед правкой (ccfzf #211); только чтение, подсказка, а не доказательство; PR до 12.2026 в журнале нет
