@@ -27,6 +27,7 @@ claude-wt snapshot restore <id|last> [--sessions a,b]
 claude-wt waiting [--tree] [--json]            # кто чего ждёт: declared, permission, question, reply, pr — и чем снять
 claude-wt wait set --kind decision|review|external --ask "…" [--clear-by "…"] [<session>]
 claude-wt wait clear|show [<session>]          # снять / показать объявленное ожидание
+claude-wt session snooze --until чч:мм|--for 40m|--clear [<session>]  # отложить свою сессию до срока, от 1 минуты до 24 часов: уходит из Answer, возвращается непросмотренной (ccfzf #257)
 claude-wt steps set|add "<процент> <название>"… [--forecast <мин>] [--session <s>]  # шаги выполнения: полоса в пикере, строка в Answer (ccfzf #229)
 claude-wt steps types [--save | --reset]  # типы шагов: id, слова, цвет; тип шага - приставкой "45 code: Пикер", без неё по словам (ccfzf #245)
 claude-wt steps forecast <мин> [--session <s>]  # прогноз на всё выполнение от начала (ccfzf #231)
@@ -56,6 +57,9 @@ claude-wt why <файл>:<строка> [--json]         # откуда стро
   — когда человеку правда надо посмотреть результат (например, head просит
   глянуть итог ребёнка), не на каждом ходе: точка в пикере, которая горит
   всегда, перестаёт что-либо значить.
+- `session snooze` — когда Стас просит напомнить в пределах 3 часов
+  (head-session, `напоминание.md`). По своей инициативе не звать: он не увидит
+  ответа до срока.
 - `window icon`, `window badge` — без спроса: окно не поднимается и ввод не
   уводится (решение исполнителя плана 23.11, Стас может отменить); подробности
   — скиллы `set-icon`, `set-badge`.
